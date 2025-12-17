@@ -1,66 +1,64 @@
 <% layout('layouts/Boilerplate') %>
 <body>
-    <div class="container mt-4 mb-2"> <!-- Center the content properly -->
+    <div class="container mt-3">
         <!-- Filter Bar -->
-        <div class="filter-bar d-flex flex-wrap justify-content-start align-items-center mb-4 p-3 rounded">
-            <button class="btn filter-btn"><i class="fas fa-home me-2"></i>Any Type</button>
-            <button class="btn filter-btn"><i class="fas fa-rupee-sign me-2"></i>Price</button>
-            <button class="btn filter-btn"><i class="fas fa-globe me-2"></i>Country</button>
-            <button class="btn filter-btn"><i class="fas fa-bolt me-2"></i>Instant Book</button>
-            <button class="btn filter-btn"><i class="fas fa-star me-2"></i>Top Rated</button>
-            <button class="btn filter-btn"><i class="fas fa-dog me-2"></i>Pet Friendly</button>
-            <button class="btn filter-btn"><i class="fas fa-wifi me-2"></i>Wi-Fi</button>
-            <button class="btn filter-btn"><i class="fas fa-utensils me-2"></i>Kitchen</button>
-            <button class="btn filter-btn"><i class="fas fa-car me-2"></i>Free Parking</button>
-            <button class="btn filter-btn"><i class="fas fa-soap me-2"></i>Washer</button>
-            <div class = "Tax-switch">
+        <div class="filter-bar d-flex align-items-center mb-4">
+            <div class="filter-btn text-center"><i class="fas fa-fire fa-lg"></i><br>Trending</div>
+            <div class="filter-btn text-center"><i class="fas fa-bed fa-lg"></i><br>Rooms</div>
+            <div class="filter-btn text-center"><i class="fas fa-city fa-lg"></i><br>Iconic Cities</div>
+            <div class="filter-btn text-center"><i class="fas fa-mountain fa-lg"></i><br>Mountains</div>
+            <div class="filter-btn text-center"><i class="fas fa-fort-awesome fa-lg"></i><br>Castles</div>
+            <div class="filter-btn text-center"><i class="fas fa-person-swimming fa-lg"></i><br>Amazing Pools</div>
+            <div class="filter-btn text-center"><i class="fas fa-campground fa-lg"></i><br>Camping</div>
+            <div class="filter-btn text-center"><i class="fas fa-cow fa-lg"></i><br>Farms</div>
+            <div class="filter-btn text-center"><i class="fas fa-snowflake fa-lg"></i><br>Arctic</div>
+            <div class="filter-btn text-center"><i class="fas fa-igloo fa-lg"></i><br>Domes</div>
+            <div class="filter-btn text-center"><i class="fas fa-ship fa-lg"></i><br>Boats</div>
+
+            <div class="Tax-switch ms-auto">
                 <div class="form-check-reverse form-switch">
                     <input class="form-check-input" type="checkbox" role="switch" id="flexSwitchCheckDefault">
-                    <label class="form-check-label" for="flexSwitchCheckDefault">Display Total After Taxes</label>
-                  </div>
-            </div>
-          </div>
-
-        <div class="row justify-content-center "> <!-- Centered grid -->
-            <% listings.forEach((listing) => { %>
-                <div class="col-md-4 mb-4"> <!-- Bootstrap Grid with spacing -->
-                    <div class="listing card shadow-sm p-3"> <!-- Card for better styling -->
-                        <a href="/listings/<%= listing.id %>">
-                            <h4 class=""><%= listing.title %></h4>
-                            <% if (listing.image && listing.image.url) { %>
-                                <img src="<%= listing.image.url %>" class="img-fluid rounded" alt="<%= listing.title || 'Listing Image' %>">
-                            <% } else { %>
-                                <img src="/images/default.jpg" class="img-fluid rounded" alt="No Image Available">
-                            <% } %>
-                        </a>
-                        <% if (listing.price) { %>
-                            <p><strong>Price:</strong> ₹<%= listing.price.toLocaleString("en-IN") %>
-                                    <i class="taxes text-muted" style="display: none;"> + 18% GST</i>
-                                </p>
-                                  
-                            </p>
-                        <% } %>
-                        <p><strong>Location:</strong> <%= listing.location %>, <%= listing.country %></p>
-                    </div>
+                    <label class="form-check-label" for="flexSwitchCheckDefault">Display total after taxes</label>
                 </div>
+            </div>
+        </div>
+
+        <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mt-3">
+            <% listings.forEach((listing) => { %>
+                <a href="/listings/<%= listing.id %>" class="listing-link">
+                    <div class="card col listing-card shadow-sm">
+                        <% if (listing.image && listing.image.url) { %>
+                            <img src="<%= listing.image.url %>" class="card-img-top" alt="<%= listing.title %>">
+                        <% } else { %>
+                            <img src="/images/default.jpg" class="card-img-top" alt="Default Image">
+                        <% } %>
+                        <div class="card-body">
+                            <p class="card-text">
+                                <b><%= listing.title %></b> <br>
+                                <%= listing.location %>, <%= listing.country %> <br>
+                                <% if (listing.price) { %>
+                                    <span class="price-val">₹<%= listing.price.toLocaleString("en-IN") %> / night</span>
+                                    <i class="taxes text-muted" style="display: none;"> &nbsp;+ 18% GST</i>
+                                <% } %>
+                            </p>
+                        </div>
+                    </div>
+                </a>
             <% }) %>
         </div>
     </div>
-
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
     
     <script>
-      $(document).ready(function () {
-        $(".alert").alert();
-      });
-      
       let taxSwitch = document.getElementById('flexSwitchCheckDefault');
-taxSwitch.addEventListener('click', function() {
-    const taxElements = document.querySelectorAll('.taxes');
-    taxElements.forEach(el => {
-        el.style.display = this.checked ? 'inline' : 'none';
-    });
-});
+      taxSwitch.addEventListener('click', function() {
+          let taxInfo = document.getElementsByClassName("taxes");
+          for (info of taxInfo) {
+              if (this.checked) {
+                  info.style.display = "inline";
+              } else {
+                  info.style.display = "none";
+              }
+          }
+      });
     </script>
 </body>

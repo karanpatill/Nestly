@@ -188,31 +188,54 @@ form button:hover {
     }
 }
 
-
-
-
-
-    .filter-bar {
-        overflow-x: auto;
-        white-space: nowrap;
-    }
-    .filter-bar button {
-        margin-right: 10px;
-        margin-bottom: 10px;
-    }
-    .filter-bar button {
-     border: #222 solid 1px;
-        background-color: white;
-        color: black;
-        border-radius: 5px;
-        font-size: 14px;
-        cursor: pointer;
-        transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s;
-    }
-    .filter-bar button:hover {
-        background-color: #222;
-        color: white;
-    }
+.listing-card {
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: none;
+    border-radius: 1rem;
+    height: 100%;
+}
+.listing-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+}
+.card-img-top {
+    border-radius: 1rem;
+    height: 20rem;
+    object-fit: cover;
+}
+.card-body {
+    padding: 0;
+    margin-top: 1rem;
+}
+.listing-link {
+    text-decoration: none;
+    color: inherit;
+}
+.filter-bar {
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none; /* Firefox */
+}
+.filter-bar::-webkit-scrollbar {
+    display: none; /* Chrome, Safari */
+}
+.filter-btn {
+    margin-right: 1rem;
+    opacity: 0.7;
+    font-size: 0.9rem;
+}
+.filter-btn:hover {
+    opacity: 1;
+    cursor: pointer;
+}
+.Tax-switch {
+    margin-left: auto;
+    border: 1px solid #ddd;
+    border-radius: 1rem;
+    padding: 0.5rem 1rem;
+    display: flex;
+    align-items: center;
+}
 
 
 .listing:hover {

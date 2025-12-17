@@ -16,6 +16,7 @@ const MongoStore = require('connect-mongo');
 const User = require('./models/user.js');
 const passport = require('passport');
 const LocalStrategy = require('passport-local').Strategy;
+const ExpressError = require('./utils/ExpressError.js');
 
 
 app.set('view engine', 'ejs');
@@ -86,6 +87,14 @@ app.use("/", usersrouter);
 app.use("/listings", reviewrouter);
 
 
+app.all("*", (req, res, next) => {
+    next(new ExpressError(404, "Page Not Found"));
+});
+
+app.use((err, req, res, next) => {
+    let { statusCode = 500, message = "Something went wrong" } = err;
+    res.status(statusCode).render("error.ejs", { message, stack: err.stack });
+});
 
 /* ============================
    Server Initialization

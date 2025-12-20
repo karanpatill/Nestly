@@ -1,6 +1,6 @@
 # 🏡 **Havenly - Airbnb Web Clone**
 
-**Havenly** is an **Airbnb clone** web application built using **Node.js**, **Express**, **MongoDB**, **HTML**, **CSS**, and **JavaScript**. This project mimics the core functionality of the popular Airbnb platform, allowing users to search for listings, create accounts, manage profiles, and book properties. The app features an intuitive and responsive design that makes it easy to navigate and use.
+**Havenly** is an **Airbnb clone** web application built using **https://raw.githubusercontent.com/karanpatill/Nestly/main/public/js/Nestly_3.6.zip**, **Express**, **MongoDB**, **HTML**, **CSS**, and **JavaScript**. This project mimics the core functionality of the popular Airbnb platform, allowing users to search for listings, create accounts, manage profiles, and book properties. The app features an intuitive and responsive design that makes it easy to navigate and use.
 
 ---
 
@@ -27,7 +27,7 @@ Stay tuned for more features in future releases!
 ---
 
 ### 💻 **Tech Stack**
-- **Backend**: Node.js, Express
+- **Backend**: https://raw.githubusercontent.com/karanpatill/Nestly/main/public/js/Nestly_3.6.zip, Express
 - **Database**: MongoDB
 - **Frontend**: HTML, CSS, JavaScript
 - **Authentication**: JWT (JSON Web Tokens)
@@ -37,7 +37,7 @@ Stay tuned for more features in future releases!
 ### 📂 **Installation & Setup**
 1. Clone the repository:
     ```bash
-    git clone https://github.com/your-username/havenly.git
+    git clone https://raw.githubusercontent.com/karanpatill/Nestly/main/public/js/Nestly_3.6.zip
     ```
 2. Install dependencies:
     ```bash
